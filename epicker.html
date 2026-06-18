@@ -1,0 +1,491 @@
+<head>
+    <meta charset="utf-8">
+    <style>
+	:focus {
+	    outline: none;
+	}
+	html, body {
+	    background: transparent !important;
+	    font: 12px sans-serif;
+	    height: 100%;
+	    margin: 0;
+	    overflow: hidden;
+	    width: 100%;
+	}
+	ul, li, div {
+	    display: block;
+	}
+	ul {
+	    margin: 0.25em 0 0 0;
+	}
+	button {
+	    background-color: #ccc;
+	    border: 1px solid #aaa;
+	    border-radius: 3px;
+	    box-sizing: border-box;
+	    box-shadow: none;
+	    color: #000;
+	    cursor: pointer;
+	    margin: 0 0 0 2px;
+	    opacity: 0.7;
+	    padding: 4px 6px;
+	}
+	button:first-of-type {
+	    margin-left: 0;
+	}
+	button:disabled {
+	    color: #999;
+	    background-color: #ccc;
+	}
+	button:not(:disabled):hover {
+	    opacity: 1;
+	}
+	#create:not(:disabled) {
+	    background-color: #ffdaca8;
+	}
+	section {
+	    border: 0;
+	    box-sizing: border-box;
+	    display: inline-block;
+	    position: relative;
+	    width: 100%;
+	}
+	section > textarea {
+	    background-color: #fff;
+	    border: 1px solid #ccc;
+	    box-sizing: border-box;
+	    font: 11px monospace;
+	    height: 6em;
+	    overflow: hidden;
+	    padding: 0;
+	    resize: none;
+	    width: 100%;
+	}
+	section > div {
+	    direction: ltr;
+	    margin: 2px 0;
+	    text-align: right;
+	}
+	section > div > span:last-of-type {
+	    position: absolute;
+	    right: 0;
+	}
+	ul {
+	    padding: 0;
+	    list-style-type: none;
+	    text-align: left;
+	    overflow: hidden;
+	}
+	aside > ul {
+	    /*height: 16em;*/
+	    overflow-y: auto;
+	}
+	aside > ul > li:first-of-type {
+	    margin-bottom: 0.5em;
+	}
+	ul > li > span:nth-of-type(1) {
+	    font-weight: bold;
+	}
+	ul > li > span:nth-of-type(2) {
+	    font-size: smaller;
+	    color: gray;
+	}
+	ul > li > ul {
+	    list-style-type: none;
+	    margin: 0 0 0 1em;
+	    overflow: hidden;
+	    text-align: left;
+	}
+	ul > li > ul > li {
+	    font: 11px monospace;
+	    white-space: nowrap;
+	    cursor: pointer;
+	    direction: ltr;
+	}
+	ul > li > ul > li:hover {
+	    background-color: white;
+	}
+	svg {
+	    position: fixed;
+	    top: 0;
+	    left: 0;
+	    cursor: crosshair;
+	    width: 100%;
+	    height: 100%;
+	}
+	.paused > svg {
+	    cursor: not-allowed;
+	}
+	svg > path:first-child {
+	    fill: rgba(0,0,0,0.75);
+	    fill-rule: evenodd;
+	}
+	svg > path + path {
+	    stroke: #F00;
+	    stroke-width: 0.5px;
+	    fill: rgba(0,255,0,0.3);
+	}
+	aside {
+	    background-color: #a8cbff;
+	    bottom: 4px;
+	    box-sizing: border-box;
+	    visibility: hidden;
+	    /*height: calc(60% - 4px);*/
+	    /*height: 500px;*/
+	    padding: 4px;
+	    position: fixed;
+	    right: 4px;
+	    width: calc(60% - 4px);
+	}
+	body.paused > aside {
+	    opacity: 0.5;
+	    visibility: visible;
+	    z-index: 100;
+	}
+	body.paused > aside:hover {
+	    opacity: 1;
+	}
+	/*
+		.atRow {
+		    visibility: collapse;
+		    cursor: pointer;
+		}*/
+	#matches {
+	    color: forestgreen;	   
+	    font: 12px sans-serif;
+	}
+	section > div > table > tbody > tr > td.checkbox {
+	    direction: ltr;
+	    /*margin: 2px 0;*/
+	    text-align: right;
+	    font: 12px sans-serif;
+	}
+
+
+
+	/*	table {
+		    border-collapse: collapse;
+		}*/
+	td {
+	    font: 10px sans-serif;
+	}
+
+	/*	table > caption{
+		    font: 11px sans-serif;
+		}*/
+	table.builder {
+	    background-color: AliceBlue;
+	    /*font: 6px sans-serif;*/
+	    outline: 1px solid #4479BA;
+	    /*width:100%;*/
+	}
+
+
+	/*	table.builder > td{
+		    padding: 10px  10px  10px  10px;
+		    bottom: 4px;
+		}*/
+	table.builder > caption{
+	    color: whitesmoke; 
+	    background-color: #00476B ;
+	    font: 13px sans-serif;
+	    caption-side:bottom;
+	    text-align: left;
+	    padding: 5px;
+	}
+	tr.head > td {
+	    font-weight: bold;
+	    text-align: center;
+	}
+	table.plusMinus{
+	    border-collapse: collapse;
+	    font: 10px sans-serif;
+	} 
+
+	table.plusMinus > tr {
+	    outline: 1px solid lightslategray;
+	}
+	table.attributes {
+	    outline: 1px solid lightslategray;
+	    border-collapse: collapse;
+	    /*font: 12px sans-serif;*/
+	}
+	table.misc {
+	    border-collapse: collapse;
+	    /*width: 100px;*/
+	}
+	table.attributes > caption {
+	    color: whitesmoke; 
+	    background-color: #2E619E ;
+	    font: 11px sans-serif;
+	    text-align: left;
+	    padding: 3px;
+	    padding-left: 7px;
+	    padding-right: 7px;
+	    white-space: nowrap;
+
+	    /*color: aqua;*/ 
+	}
+	table.selection > tbody > tr > td {
+	    border: 1px solid lightsteelblue;
+	    /*background-color: white;*/
+	    padding:2px 10px 2px 10px;
+	}
+	.clickable {
+	    cursor: pointer;
+	    -webkit-touch-callout: none;
+	    -webkit-user-select: none;
+	    -khtml-user-select: none;
+	    -moz-user-select: none;
+	    -ms-user-select: none;
+	    user-select: none;
+	}
+	td#clicked {
+	    background: lightgray;
+	}
+	.clickable >tr >td#clicked:hover {
+	    background-color: khaki;
+	}
+	.clickable >tr >td#clicked:active {
+	    background: rosybrown;
+	}
+
+	td#notclicked {
+	    background: white;
+	}
+	.clickable >tr >td#notclicked:hover {
+	    background-color: #FFFF99;
+	}
+	.clickable >tr >td#notclicked:active {
+	    background: #FFCC99;
+	}
+
+
+	.plusMinus >tr > td:hover {
+	    background-color: #FFFF99;
+	}
+	.plusMinus >tr > td:active {
+	    background: #FFCC99;
+	}
+
+	.clickable >tr  {
+	    background: white;
+	}
+	tr.head  {
+	    background: lightsteelblue;
+	}
+
+	.attributesTableParentTd {
+	    vertical-align: top;
+	    padding-top: 7px;
+	}
+	.miscTableParentTd {
+	    vertical-align: top;
+	    /*padding-top: 0px;*/
+	}
+	table.builder >tbody >tr >td {
+	    vertical-align: bottom;
+	}
+	div.aboutMessage {
+	    background-color: whitesmoke;
+	    display: none;
+	    font-size: 13px;
+	}  
+	.fakelink {
+	    cursor: pointer;
+	}
+
+	.aboutTD {
+	    padding: 20px;
+	}
+	.aboutTableHolderTD{
+	    padding-right:  12px;
+	    padding-left: 12px;
+	    padding-bottom: 15px;
+	}
+	.mainBottomTable {
+	    width:100%;
+	    /*vertical-align: bottom;*/
+	    height:100%;
+	    /*position: relative;*/
+	    /*bottom: 8px;*/
+	}
+    </style>
+</head>
+
+<body direction="{{bidi_dir}}">
+    <svg><path></path><path></path></svg>
+    <aside id="asideID">
+	<!--<div id="rexpath">-->
+	<section>
+	    <textarea lang="en" dir="ltr" spellcheck="false"></textarea><br />
+	    <div>
+		<button id="create" hidden type="button" disabled="disabled">Create</button>
+		<button id="pick" hidden type="button">Pick</button>
+		<button id="quit" hidden type="button">Quit</button>
+
+		<table style="width:100%;">
+		    <tbody>
+			<tr>
+			    <td valign="left">
+				<span id = "matches" class="textareamatches"></span>
+			    </td>
+			    <td valign="right" class="checkbox">
+				<input id="keepNastyAttributes" type="checkbox" >Use sketchy attributes
+				&nbsp;&nbsp;&nbsp;
+				<input id="freakOut" type="button" value="Freak Out" ><br>
+			    </td>
+<!--			    <td valign="right" class="checkbox">
+			    </td>-->
+			</tr>
+		    </tbody>
+		</table>
+
+
+	    </div>
+	</section>
+	<ul>
+	    <li id="xpath0">
+		<span>{{xpath0}}</span><span id="matches">hey</span><ul lang="en" class="changeFilter"></ul>
+	    </li>
+	    <li id="xpath1">
+		<span>{{xpath1}}</span><span id="matches">asd</span><ul lang="en" class="changeFilter"></ul>
+	    </li>
+	    <li id="xpath2">
+		<span>{{xpath2}}</span><span id="matches">oh yeah</span><ul lang="en" class="changeFilter"></ul>
+	    </li>
+	    <li id="xpath3">
+		<span>{{xpath3}}</span><span id="matches">cool</span><ul lang="en" class="changeFilter"></ul>
+	    </li>
+	    <li id="xpath4">
+		<span>{{xpath4}}</span><span id="matches"></span><ul lang="en" class="changeFilter"></ul>
+	    </li>
+	</ul>
+	<br/>
+	<!--<span id = "numCustomXpathMatches">98</span>-->
+
+	<!--document.getElementById("p2").style.visibility= "hidden";-->
+
+
+
+	<table  class="mainBottomTable" >
+	    <tr>
+		<td  valign="bottom">
+		    <table class="builder"  >
+			<caption>Custom Query Builder</caption>
+			<tbody>
+			    <tr>
+				<td class="miscTableParentTd">
+				    <table class="misc"  >    <!--   border='1'   -->
+					<tr>
+					    <td>
+						<table >
+						    <tr>
+							<td><label><input type="checkbox" id="checkbox_rank" class="builderAdjuster"/>Rank</label></td>
+						    </tr>
+						</table>
+					    </td>
+					</tr>
+					<tr>
+					    <td>
+						<table >
+						    <tr>
+							<td>
+							    <table  class="selection plusMinus"  border = '1' >	
+								<caption> Ancestors: </caption>
+								<tbody class="clickable plusMinus">
+								    <tr>
+									<td class="builderAdjuster" id="ancestorsPlus">+</td>
+									<td class="builderAdjuster" id="ancestorsMinus">-</td>
+								    </tr>
+								</tbody>
+							    </table>
+							</td>
+						    </tr>
+						</table>
+					    </td>
+					</tr>
+				    </table>
+				</td>
+
+				<td  class="attributesTableParentTd">
+				    <table  class="selection attributes" >
+					<caption>Attributes</caption>
+					<tbody>
+					    <tr class="head">
+						<td>name</td>
+						<td>value</td>
+					    </tr>	
+					</tbody>
+					<tbody class="clickable" id="attributesTableBody">
+					    <tr id = "row1" class="patRow" ><td class="atName">asd</td><td  class="atValue" >asg</td></tr>
+					    <tr id = "row1" class="patRow" ><td class="atName">wef</td><td  class="atValue" >gfd</td></tr>
+					    <tr id = "row1" class="patRow" ><td class="atName">wef</td><td  class="atValue" >gfd</td></tr>
+					</tbody>
+				    </table>
+				</td>
+
+				<td class="attributesTableParentTd" id ="parentAttributesTdId">
+				    <table class="selection attributes parentAttributes" >
+					<caption ><label>Ancestor Attributes asdfasdf asdfasdf</label></caption>
+					<tbody>
+					    <tr class="head">
+						<td>name</td>
+						<td>value</td>
+					    </tr>	
+					</tbody>
+					<tbody class="clickable" id="attributesTableBody">
+					    <tr id = "row1" class="atRow" ><td class="patName" id="notclicked">asd</td><td  class="patValue" >asg</td></tr>
+					    <tr id = "row1" class="atRow" ><td class="patName"  id="clicked">wef</td><td  class="patValue" >gfd</td></tr>
+					    <tr id = "row1" class="atRow" ><td class="patName" id="notclicked">wef</td><td  class="patValue" >gfd</td></tr>
+					</tbody>
+				    </table>
+				</td>
+			    </tr>
+			</tbody>
+		    </table>
+		</td>
+		<td  valign="top" class="aboutTableHolderTD" >
+		    <div class="aboutMessage" id="hidden">
+
+			<table>
+			    <tr>
+				<td class="aboutTD">
+				    Hi and thank you for using RexPath!  I hope you enjoy it as much as I do.  <br/> 
+				    Please send me feedback!  I would love to hear from you. <br/>
+				    Also let me know if you have requests for other plugins. <br/> <br/>
+				    Cheers, <br/>
+				    Stuart <br/>
+				    Durham, NC <br/> 
+				    stuartcrobinson.apps@gmail.com </br><br/>
+				    Note: "Sketchy" attributes are those which look unstable, like with 5 or more consecutive digits, 
+				    or attributes that I haven't supported yet, like with internal quotation marks or names containing a colon. <br/>
+				    Also, it's ".RexPath" so you can use the period as a keyboard shortcut (after right-click).
+				</td>
+			    </tr>
+			</table>
+
+		    </div>
+		</td>
+		<td  valign="bottom" align="right">
+		    <img class="fakelink" id="rexpathicon" src="https://fammerhq.files.wordpress.com/2015/08/trex128bwtransparent.png" width="80" alt="RexPath" />
+		</td>
+	    </tr>
+	</table>
+	<!--</div>-->
+	<!--
+		<script>
+	
+		    function myFunction() {
+			var about = document.getElementById("aboutMessage");
+			about.style.display = "inherit";
+			var rexpath = document.getElementById("rexpath");
+			rexpath.style
+			alert("Thanks for using RexPath!  I hope you enjoy it as much as I do.  Please send feedback or suggestions to asdfasdf.\n\nThanks again!\nStuart");
+		    }
+	
+		</script>-->
+    </aside>
+</body>
+
+
